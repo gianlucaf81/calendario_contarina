@@ -1,0 +1,3 @@
+aggiorna:
+  name: Aggiorna Calendario Rifiuti
+  description: Scarica l'ultima versione del calendario per la zona configurata, rimuove le voci 'Vegetale' superflue, pulisce i prefissi e salva il file in /local/calendario_pulito.ics.
