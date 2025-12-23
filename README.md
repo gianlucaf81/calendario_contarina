@@ -63,29 +63,57 @@ Opzionale utilizzare una scheda Markdown per una visualizzazione dinamica come q
 
 ![](https://github.com/gianlucaf81/calendario_contarina/blob/main/image/markdown.png)
 
+# Codice scheda Markdown per Home Assistant 
+## Versione compatta - suggerita da Marco C.
 
 Codice per scheda Markdown con bidone del secco VERDE: sostituire "treviso_centro_storico" con il nome assegnato ai sensori di iCal.
+Aggiungere o rimuovere righe `{{ evento(N) }}` al bisogno.
 
 ```
 **Prossimi svuotamenti Contarina**
 - - -
-{% set settimana = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] %} 
-{% set gds = ( (now().isoweekday() + state_attr('sensor.ical_treviso_centro_storico_event_0', 'eta')) % 7 ) %} 
-{{ settimana[gds] }} {{ ( as_timestamp(now()) + ((state_attr('sensor.ical_treviso_centro_storico_event_0', 'eta')) | float*24*3600)) | timestamp_custom("%d", True) }}: {{ state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary') }} {% if  'Carta' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= gold> <ha-icon icon="local:carta"> </ha-icon></font> {% endif %} {% if  'VPL' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= RoyalBlue> <ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if  'Secco' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= green> <ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if  'Umido' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %}
-{% set gds = ( (now().isoweekday() + state_attr('sensor.ical_treviso_centro_storico_event_1', 'eta')) % 7 ) %} 
-{{ settimana[gds] }} {{ ( as_timestamp(now()) + ((state_attr('sensor.ical_treviso_centro_storico_event_1', 'eta')) | float*24*3600)) | timestamp_custom("%d", True) }}: {{ state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary') }} {% if  'Carta' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= gold> <ha-icon icon="local:carta"> </ha-icon></font> {% endif %} {% if  'VPL' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= RoyalBlue> <ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if  'Secco' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= green> <ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if  'Umido' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %}
+{% set settimana = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] %}
+
+{% macro evento(idx) %}
+{% set sensor = 'sensor.ical_treviso_centro_storico_event_' ~ idx %}
+{% set eta = state_attr(sensor, 'eta') %}
+{% set summary = state_attr(sensor, 'summary') %}
+{% set gds = (now().isoweekday() + eta) % 7 %}
+
+{{ settimana[gds] }} {{ (as_timestamp(now()) + (eta | float * 86400)) | timestamp_custom("%d", True) }}: {{ summary }} {% if 'Carta' in summary %} <font color=gold><ha-icon icon="local:carta"></ha-icon></font> {% endif %} {% if 'VPL' in summary %} <font color=RoyalBlue><ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if 'Secco' in summary %} <font color=green><ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if 'Umido' in summary %} <font color=Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %} {% if 'Vegetale' in summary %}<font color=Goldenrod><ha-icon icon="local:vegetale"></ha-icon></font>{% endif %}
+{% endmacro %}
+
+{{ evento(0) }}
+{{ evento(1) }}
+{{ evento(2) }}
+{{ evento(3) }}
+{{ evento(4) }}
+. . .
 ```
 
-Codice per scheda Markdown con bidone del secco GRIGIO
+Codice per scheda Markdown con bidone del secco GRIGIO (font color=green -> font color=grey)
 
 
 ```
 **Prossimi svuotamenti Contarina**
 - - -
-{% set settimana = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] %} 
-{% set gds = ( (now().isoweekday() + state_attr('sensor.ical_treviso_centro_storico_event_0', 'eta')) % 7 ) %} 
-{{ settimana[gds] }} {{ ( as_timestamp(now()) + ((state_attr('sensor.ical_treviso_centro_storico_event_0', 'eta')) | float*24*3600)) | timestamp_custom("%d", True) }}: {{ state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary') }} {% if  'Carta' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= gold> <ha-icon icon="local:carta"> </ha-icon></font> {% endif %} {% if  'VPL' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= RoyalBlue> <ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if  'Secco' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= grey> <ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if  'Umido' in state_attr('sensor.ical_treviso_centro_storico_event_0', 'summary')  %} <font color= Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %}
-{% set gds = ( (now().isoweekday() + state_attr('sensor.ical_treviso_centro_storico_event_1', 'eta')) % 7 ) %} 
-{{ settimana[gds] }} {{ ( as_timestamp(now()) + ((state_attr('sensor.ical_treviso_centro_storico_event_1', 'eta')) | float*24*3600)) | timestamp_custom("%d", True) }}: {{ state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary') }} {% if  'Carta' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= gold> <ha-icon icon="local:carta"> </ha-icon></font> {% endif %} {% if  'VPL' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= RoyalBlue> <ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if  'Secco' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= grey> <ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if  'Umido' in state_attr('sensor.ical_treviso_centro_storico_event_1', 'summary')  %} <font color= Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %}
+{% set settimana = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] %}
+
+{% macro evento(idx) %}
+{% set sensor = 'sensor.ical_treviso_centro_storico_event_' ~ idx %}
+{% set eta = state_attr(sensor, 'eta') %}
+{% set summary = state_attr(sensor, 'summary') %}
+{% set gds = (now().isoweekday() + eta) % 7 %}
+
+{{ settimana[gds] }} {{ (as_timestamp(now()) + (eta | float * 86400)) | timestamp_custom("%d", True) }}: {{ summary }} {% if 'Carta' in summary %} <font color=gold><ha-icon icon="local:carta"></ha-icon></font> {% endif %} {% if 'VPL' in summary %} <font color=RoyalBlue><ha-icon icon="local:vetro"></ha-icon></font> {% endif %} {% if 'Secco' in summary %} <font color=grey><ha-icon icon="local:secco"></ha-icon></font> {% endif %} {% if 'Umido' in summary %} <font color=Sienna><ha-icon icon="local:umido"></ha-icon></font> {% endif %} {% if 'Vegetale' in summary %}<font color=Goldenrod><ha-icon icon="local:vegetale"></ha-icon></font>{% endif %}
+{% endmacro %}
+
+{{ evento(0) }}
+{{ evento(1) }}
+{{ evento(2) }}
+{{ evento(3) }}
+{{ evento(4) }}
+...
 ```
+
 
