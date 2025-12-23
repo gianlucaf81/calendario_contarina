@@ -1,9 +1,0 @@
-Copiare la cartella in \config\custom_components\ 
-Riavviare HA
-Aggiungere integrazione "Calendario Contarina" 
-Selezionare il comune
-All'interno delle voci di integrazione, una per comune, premere il pulsante Aggiorna Calendario che scaricherà effettivamente il file .ics
-Il file ics con come Calendario_Comune_scelto sarà all'interno della cartella \config\www
-Usare ICal per generare le entità selezionando il file all'indirizzo http://IP_HOME_ASSISTANT:8123/local/file.ics
-
-http://192.168.1.31:8123/local/Calendario_Giavera_del_Montello.ics
