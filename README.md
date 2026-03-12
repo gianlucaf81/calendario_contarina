@@ -32,7 +32,7 @@ Selezionare il comune
 
 All'interno delle voci di integrazione, una per comune, premere il pulsante Aggiorna Calendario che scaricherà effettivamente il file .ics
 
-Eventualmente filtrare le raccolte (ogni modifica richiede Aggiorna per ricreare il file .ics filtrato)
+Eventualmente filtrare le raccolte (ogni modifica richiede la pressione di Aggiorna Calendario $\color{blue}{\textbf{Premi}}$ per ricreare il file .ics filtrato)
 
 <a href="https://github.com/gianlucaf81/calendario_contarina/blob/main/image/integrazione03.jpg">
   <img src="https://github.com/gianlucaf81/calendario_contarina/blob/main/image/integrazione03.jpg" width="300">
@@ -115,5 +115,6 @@ Codice per scheda Markdown con bidone del secco GRIGIO (font color=green -> font
 {{ evento(4) }}
 ...
 ```
+
 
 
