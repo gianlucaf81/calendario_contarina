@@ -12,6 +12,11 @@ Integrazione per Home Assistant che scarica il file .ics del calendario delle ra
 
 
 
+## Compatibilità / Compatibility
+
+- 🇮🇹 Richiede **Home Assistant Core 2024.12.0 o successivo**.
+- 🇬🇧 Requires **Home Assistant Core 2024.12.0 or later**.
+
 # Installazione:
 Copiare la cartella `contarina` in `\config\custom_components\` o installare tramite HACS
 
