@@ -20,13 +20,10 @@ class ContarinaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry):
-        return ContarinaOptionsFlowHandler(config_entry)
+        return ContarinaOptionsFlowHandler()
 
 class ContarinaOptionsFlowHandler(config_entries.OptionsFlow):
     """Gestisce il pannello 'Configura'."""
-
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
