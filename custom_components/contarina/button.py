@@ -17,7 +17,7 @@ class ContarinaUpdateButton(ButtonEntity):
         
         self._attr_name = "Aggiorna Calendario"
         self._attr_unique_id = f"{DOMAIN}_{entry.entry_id}_update_button"
-        self._attr_entity_picture = "/local/logo.png"
+        self._attr_icon = "mdi:refresh"
         
         self._attr_device_info = {
             "identifiers": {(DOMAIN, entry.entry_id)},
