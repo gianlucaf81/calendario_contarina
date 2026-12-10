@@ -24,7 +24,7 @@ class ContarinaUpdateButton(ButtonEntity):
             "name": nome_zona,
             "manufacturer": "Contarina",
             "model": "Servizio ICS",
-            "sw_version": "1.3.0", # Aggiorniamo versione
+            "sw_version": "1.3.1", # Aggiorniamo versione
         }
 
     async def async_press(self) -> None:

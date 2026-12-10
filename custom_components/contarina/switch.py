@@ -38,9 +38,16 @@ class ContarinaRifiutoSwitch(SwitchEntity):
             "name": nome_zona,
             "manufacturer": "Contarina",
             "model": "Servizio ICS",
-            "sw_version": "1.3.0",
+            "sw_version": "1.3.1",
         }
     
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(self.entry.add_update_listener(self._async_options_updated))
+
+    async def _async_options_updated(self, _hass: HomeAssistant, _entry: ConfigEntry) -> None:
+        self.async_write_ha_state()
+
     @property
     def is_on(self) -> bool:
         """Ritorna True se il filtro è attivo."""
